@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhysiSim - Experiment 5</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="experiment-5-simulation">
+
+    <header class="e5-header">
+        <div>
+            <h2>VIRTUAL OPTICS LABORATORY</h2>
+            <p>EXPERIMENT 05 · REFRACTION THROUGH A GLASS SLAB</p>
+        </div>
+        <span id="e5-status">Ready</span>
+    </header>
+
+    <section class="e5-panel">
+        <div class="e5-heading">
+            <div>
+                <h3>Ray Tracing Laboratory</h3>
+                <p>Study the path of light through a rectangular glass slab.</p>
+            </div>
+            <span class="e5-chip">OPTICS LAB</span>
+        </div>
+
+        <div class="e5-canvas-wrap">
+            <canvas id="glass-slab-canvas" width="1000" height="560">
+                Your browser does not support canvas.
+            </canvas>
+        </div>
+
+        <div class="e5-controls">
+            <div class="e5-control">
+                <label for="incidence-slider">
+                    Angle of incidence
+                    <strong id="incidence-value">45°</strong>
+                </label>
+                <input id="incidence-slider" type="range"
+                       min="30" max="60" step="1" value="45">
+            </div>
+
+            <div class="e5-control">
+                <label for="slab-width-slider">
+                    Glass slab thickness
+                    <strong id="slab-width-value">8 cm</strong>
+                </label>
+                <input id="slab-width-slider" type="range"
+                       min="5" max="12" step="1" value="8">
+            </div>
+        </div>
+
+        <div class="e5-measurements">
+            <div class="e5-measurement">
+                <span>Angle of incidence (i)</span>
+                <strong id="angle-i">45°</strong>
+            </div>
+            <div class="e5-measurement">
+                <span>Angle of refraction (r)</span>
+                <strong id="angle-r">--</strong>
+            </div>
+            <div class="e5-measurement">
+                <span>Angle of emergence (e)</span>
+                <strong id="angle-e">--</strong>
+            </div>
+            <div class="e5-measurement">
+                <span>Lateral displacement</span>
+                <strong id="lateral-displacement">--</strong>
+            </div>
+        </div>
+
+        <div class="e5-actions">
+    <button id="record-observation" type="button">
+        Record Observation
+    </button>
+
+    <button id="reset-simulation" class="e5-secondary"
+            type="button">
+        Reset Simulation
+    </button>
+</div>
+
+        <p id="simulation-message" class="e5-message" aria-live="polite">
+            Adjust the angle of incidence to begin.
+        </p>
+    </section>
+
+     <!-- The procedure and its hints are displayed only once
+      on the main Experiment 5 page. -->
+</div>
+
+<script src="simulation.js"></script>
+</body>
+</html>

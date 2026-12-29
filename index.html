@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PhysiSim – Interactive Virtual Physics Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div id="loading-screen" class="loading-screen">
+    <div class="loader-content">
+      <div class="logo-loader">
+        <div class="atom">
+          <div class="electron"></div>
+          <div class="electron"></div>
+          <div class="electron"></div>
+          <div class="nucleus"></div>
+        </div>
+      </div>
+      <h1 class="loader-title">PhysiSim</h1>
+      <p class="loader-tagline">Discover Physics. Experiment. Understand.</p>
+      <div class="loader-bar"><div class="loader-progress"></div></div>
+    </div>
+  </div>
+
+  <!-- Floating Particles Background -->
+  <div id="particles" class="particles"></div>
+
+  <!-- Floating AI Button (always visible after login) -->
+  <button id="floating-ai-btn" class="floating-ai-btn hidden" title="Ask Physio AI">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M12 2a4 4 0 0 1 4 4v2a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4z"/>
+      <path d="M16 10v1a4 4 0 0 1-8 0v-1"/>
+      <circle cx="12" cy="16" r="1"/>
+      <path d="M8 20h8"/>
+      <path d="M9 18h6"/>
+    </svg>
+  </button>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- App Container -->
+  <div id="app">
+    <!-- Views will be injected here -->
+  </div>
+
+  <script src="js/data.js"></script>
+ <script src="js/utils.js?v=6"></script>
+
+
+  <script src="js/feedback.js"></script>
+  <script src="js/labFeedback.js"></script>
+  <script src="js/troubleshooting.js"></script>
+  <script src="js/quizData.js"></script>
+
+<script src="js/quiz.js?v=6"></script>
+
+  <script src="js/auth.js"></script>
+  <script src="js/router.js"></script>
+ <script src="js/opticsAccuracy.js?v=6"></script>
+ <script src="js/views.js?v=6"></script>
+  <script src="js/seriesObservation.js"></script>
+  <script src="js/admin.js"></script>
+ 
+<script src="js/app.js?v=6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</body>
+</html>

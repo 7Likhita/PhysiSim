@@ -1,0 +1,301 @@
+
+/* ==================================================
+   PHYSISIM - EXPERIMENT 5
+   Isolated simulation styling only.
+================================================== */
+
+#experiment-5-simulation {
+    --e5-bg: #0a0e1a;
+    --e5-panel: #0f1629;
+    --e5-card: #151f35;
+    --e5-border: rgba(148, 163, 184, 0.2);
+    --e5-text: #e5edf7;
+    --e5-muted: #a5b2c5;
+    --e5-accent: #00d4ff;
+    --e5-green: #55d6a0;
+    --e5-ray: #ffd166;
+
+    width: 100%;
+    box-sizing: border-box;
+    color: var(--e5-text);
+    font-family: Inter, Arial, sans-serif;
+    background: var(--e5-bg);
+    padding: 18px;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+#experiment-5-simulation *,
+#experiment-5-simulation *::before,
+#experiment-5-simulation *::after {
+    box-sizing: border-box;
+}
+
+#experiment-5-simulation .e5-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+#experiment-5-simulation .e5-header h2 {
+    margin: 0;
+    font-size: 19px;
+    letter-spacing: 1.2px;
+    color: var(--e5-accent);
+}
+
+#experiment-5-simulation .e5-header p {
+    margin: 6px 0 0;
+    color: var(--e5-muted);
+    font-size: 12px;
+    letter-spacing: 0.7px;
+}
+
+#experiment-5-simulation #e5-status,
+#experiment-5-simulation .e5-chip {
+    border: 1px solid var(--e5-border);
+    border-radius: 20px;
+    padding: 7px 12px;
+    color: var(--e5-green);
+    font-size: 11px;
+    background: rgba(85, 214, 160, 0.08);
+}
+
+#experiment-5-simulation .e5-panel {
+    background: var(--e5-panel);
+    border: 1px solid var(--e5-border);
+    border-radius: 12px;
+    padding: 17px;
+    margin-bottom: 17px;
+    min-width: 0;
+}
+
+#experiment-5-simulation .e5-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+}
+
+#experiment-5-simulation .e5-heading h3 {
+    margin: 0;
+    font-size: 16px;
+    color: var(--e5-text);
+}
+
+#experiment-5-simulation .e5-heading p {
+    margin: 5px 0 0;
+    color: var(--e5-muted);
+    font-size: 12px;
+}
+
+#experiment-5-simulation .e5-canvas-wrap {
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid var(--e5-border);
+    border-radius: 9px;
+    background: #101a2c;
+}
+
+#experiment-5-simulation #glass-slab-canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+#experiment-5-simulation .e5-controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin: 18px 0;
+}
+
+#experiment-5-simulation .e5-control {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#experiment-5-simulation .e5-control label {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    color: var(--e5-muted);
+    font-size: 13px;
+}
+
+#experiment-5-simulation .e5-control strong {
+    color: var(--e5-accent);
+}
+
+#experiment-5-simulation input[type="range"] {
+    width: 100%;
+    accent-color: var(--e5-accent);
+    cursor: pointer;
+}
+
+#experiment-5-simulation .e5-measurements {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+#experiment-5-simulation .e5-measurement {
+    background: var(--e5-card);
+    border: 1px solid var(--e5-border);
+    border-radius: 9px;
+    padding: 13px;
+    min-width: 0;
+}
+
+#experiment-5-simulation .e5-measurement span {
+    display: block;
+    min-height: 30px;
+    color: var(--e5-muted);
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+#experiment-5-simulation .e5-measurement strong {
+    display: block;
+    margin-top: 6px;
+    color: var(--e5-accent);
+    font-size: 20px;
+}
+
+#experiment-5-simulation .e5-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 17px;
+}
+
+#experiment-5-simulation button {
+    border: 1px solid var(--e5-accent);
+    border-radius: 7px;
+    padding: 10px 17px;
+    background: #07364a;
+    color: #eafaff;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#experiment-5-simulation button:hover:not(:disabled) {
+    background: #09506a;
+    transform: translateY(-1px);
+}
+
+#experiment-5-simulation button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+#experiment-5-simulation button.e5-secondary {
+    border-color: var(--e5-border);
+    background: #202b40;
+    color: var(--e5-text);
+}
+
+#experiment-5-simulation .e5-message {
+    margin: 13px 0 0;
+    min-height: 20px;
+    color: var(--e5-muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+#experiment-5-simulation .e5-procedure-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+#experiment-5-simulation .e5-step {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-height: 112px;
+    padding: 12px;
+    border: 1px solid var(--e5-border);
+    border-radius: 9px;
+    background: var(--e5-card);
+    opacity: 0.65;
+    transition: border-color 0.2s, box-shadow 0.2s, opacity 0.2s;
+}
+
+#experiment-5-simulation .e5-step > span {
+    color: var(--e5-accent);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+#experiment-5-simulation .e5-step strong {
+    font-size: 12px;
+    color: var(--e5-text);
+}
+
+#experiment-5-simulation .e5-step small {
+    color: var(--e5-muted);
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+#experiment-5-simulation .e5-step.active {
+    opacity: 1;
+    border-color: var(--e5-accent);
+    box-shadow: 0 0 13px rgba(0, 212, 255, 0.16);
+}
+
+#experiment-5-simulation .e5-step.completed {
+    opacity: 1;
+    border-color: rgba(85, 214, 160, 0.55);
+}
+
+#experiment-5-simulation .e5-step.completed > span {
+    color: var(--e5-green);
+}
+
+#experiment-5-simulation .e5-hint-box {
+    margin-top: 14px;
+    padding: 13px 15px;
+    border: 1px solid rgba(0, 212, 255, 0.25);
+    border-radius: 8px;
+    background: rgba(0, 212, 255, 0.045);
+}
+
+#experiment-5-simulation .e5-hint-box strong {
+    color: var(--e5-accent);
+    font-size: 12px;
+}
+
+#experiment-5-simulation .e5-hint-box p {
+    margin: 7px 0 0;
+    color: var(--e5-muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+@media (max-width: 700px) {
+    #experiment-5-simulation {
+        padding: 11px;
+    }
+
+    #experiment-5-simulation .e5-controls {
+        grid-template-columns: 1fr;
+    }
+
+    #experiment-5-simulation .e5-measurements {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #experiment-5-simulation .e5-procedure-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

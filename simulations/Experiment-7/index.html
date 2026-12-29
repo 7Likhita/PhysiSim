@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Experiment 7 - Image Formation by a Convex Lens</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Image Formation by a Convex Lens</h1>
+    <p>Move the candle and screen until the image is sharp, then record the reading.</p>
+  </header>
+
+  <section class="panel">
+    <svg id="bench" viewBox="0 0 1000 420" role="img" aria-label="Optical bench"></svg>
+
+    <div class="controls">
+      <label>Candle position <b id="aText"></b>
+        <input type="range" id="a" min="0" max="45" step="1" value="20">
+      </label>
+      <label>Screen position <b id="sText"></b>
+        <input type="range" id="s" min="50" max="100" step="0.5" value="75">
+      </label>
+    </div>
+
+    <p id="message" aria-live="polite"></p>
+
+    <button type="button" id="record">Record reading</button>
+    <button type="button" id="rays">Show ray diagram</button>
+    <button type="button" id="clear">Clear readings</button>
+  </section>
+
+  <section class="panel">
+    <h2>Observation Table</h2>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>No.</th>
+            <th>Lens (cm)</th>
+            <th>Candle (cm)</th>
+            <th>Screen (cm)</th>
+            <th>u (cm)</th>
+            <th>v (cm)</th>
+            <th>f (cm)</th>
+            <th>Nature of image</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+        <p id="result"></p>
+
+    <!-- GRAPH SECTION -->
+    <div class="graph-panel">
+      <h2>Graph – Object Distance vs Image Distance</h2>
+
+      <p class="section-note">
+        Graph plotted using readings recorded in the observation table.
+      </p>
+
+      <div class="graph-container">
+        <canvas id="lensGraph" width="800" height="400"></canvas>
+      </div>
+    </div>
+    <!-- RESULT SECTION -->
+<div class="result-section"><br>
+  <h2>RESULT</h2>
+  <p>
+    (i) The image formation by a convex lens was studied
+    for different positions of the object.
+  </p>
+  <p>
+    (ii) The focal length of the convex lens was determined
+    from the observed object and image distances.
+  </p>
+</div>
+  </section>
+
+  <script src="simulation.js"></script>
+</body>
+</html>

@@ -1,0 +1,288 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Refraction Through a Glass Prism | PhysiSim</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div>
+        <p class="eyebrow">PHYSISIM · VIRTUAL PHYSICS LAB</p>
+        <h1>Refraction Through a Glass Prism</h1>
+        <p class="subtitle">Trace light rays and study the angle of deviation.</p>
+    </div>
+    <div class="status-pill" id="headerStatus">● Lab Ready</div>
+</header>
+
+<main class="page">
+
+    <section class="lab-layout">
+
+        <aside class="panel controls-panel">
+            <div class="panel-heading">
+                <div>
+                    <p class="eyebrow">EXPERIMENT CONTROLS</p>
+                    <h2>Optical Setup</h2>
+                </div>
+                <span class="step-number">01</span>
+            </div>
+
+            <div class="control-group">
+                <label for="incidence">Angle of Incidence (∠i)</label>
+                <div class="range-line">
+                    <input type="range" id="incidence"
+                        min="30" max="60" step="1" value="45">
+                    <output id="incidenceValue">45°</output>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label for="prismAngle">Angle of Prism (∠A)</label>
+                <div class="range-line">
+                    <input type="range" id="prismAngle"
+                        min="45" max="75" step="1" value="60">
+                    <output id="prismAngleValue">60°</output>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label for="refractiveIndex">Refractive Index of Glass</label>
+                <div class="range-line">
+                    <input type="range" id="refractiveIndex"
+                        min="1.30" max="1.70" step="0.01" value="1.50">
+                    <output id="refractiveIndexValue">1.50</output>
+                </div>
+            </div>
+
+            <div class="button-row">
+                <button class="primary-btn" id="traceBtn">
+                    Trace Light Ray
+                </button>
+                <button class="secondary-btn" id="resetBtn">
+                    Reset
+                </button>
+            </div>
+
+            <div class="component-list">
+                <h3>Components Used</h3>
+                <p class="component-instruction">
+                    Click a component to add it to the board. Drag it to move.
+                </p>
+
+
+
+                <button type="button" class="component-item"
+                    data-component="protractor">
+                    <span class="component-icon protractor-icon">∠</span>
+                    <span>
+                        <b>Protractor</b>
+                        <small>Measures the angles</small>
+                    </span>
+                </button>
+            </div>
+
+            <div class="hint-box">
+                <b>Student Task</b>
+                <p>
+                    Change the angle of incidence, trace the ray
+                    and record the readings.
+                </p>
+            </div>
+        </aside>
+
+        <section class="panel workspace-panel">
+
+            <div class="panel-heading workspace-heading">
+                <div>
+                    <p class="eyebrow">RAY TRACING WORKSPACE</p>
+                    <h2>Light Path Through the Prism</h2>
+                </div>
+                <span class="live-label">
+                    <span></span> Interactive
+                </span>
+            </div>
+
+            <div class="diagram-wrap">
+                <svg id="rayDiagram" viewBox="0 0 800 500"
+                    xmlns="http://www.w3.org/2000/svg">
+
+                    <defs>
+                        <linearGradient id="glassFill"
+                            x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%"
+                                stop-color="#dff6ff"
+                                stop-opacity=".95"/>
+                            <stop offset="100%"
+                                stop-color="#8bd3f0"
+                                stop-opacity=".55"/>
+                        </linearGradient>
+                    </defs>
+
+                    <line x1="35" y1="430"
+                        x2="765" y2="430"
+                        class="baseline"/>
+
+                    <polygon id="prism"
+                        points="400,70 190,430 610,430"
+                        fill="url(#glassFill)"
+                        stroke="#256b8b"
+                        stroke-width="4"/>
+
+                    <text x="400" y="285"
+                        class="svg-label"
+                        text-anchor="middle">
+                        GLASS PRISM
+                    </text>
+
+                    <text x="400" y="55" class="point-label">A</text>
+                    <text x="176" y="451" class="point-label">B</text>
+                    <text x="620" y="451" class="point-label">C</text>
+
+                    <g id="rayLayer"></g>
+                    <g id="angleLayer"></g>
+                    <g id="placedComponents"></g>
+
+                    <text x="40" y="475" class="small-svg-label">
+                        Incident Ray
+                    </text>
+
+                    <text x="655" y="475" class="small-svg-label">
+                        Emergent Ray
+                    </text>
+
+                </svg>
+            </div>
+
+            <p class="drag-note">
+                Tip: Drag the added components anywhere inside the workspace.
+            </p>
+
+            <div class="readings-grid">
+                <div class="reading-card">
+                    <span>Angle of Refraction (r₁)</span>
+                    <strong id="r1Value">--°</strong>
+                </div>
+
+                <div class="reading-card">
+                    <span>Angle of Emergence (e)</span>
+                    <strong id="emergenceValue">--°</strong>
+                </div>
+
+                <div class="reading-card">
+                    <span>Angle of Deviation (δ)</span>
+                    <strong id="deviationValue">--°</strong>
+                </div>
+
+                <div class="reading-card">
+                    <span>Second Refraction (r₂)</span>
+                    <strong id="r2Value">--°</strong>
+                </div>
+            </div>
+
+            <div class="status-message" id="status">
+                Adjust the controls and select Trace Light Ray.
+            </div>
+
+            <div class="bfs-box">
+                <div class="bfs-title">
+                    <span class="bfs-dot"></span>
+                    <b>BFS Optical Path Connectivity Check</b>
+                </div>
+                <p id="bfsOutput">BFS traversal: --</p>
+            </div>
+
+        </section>
+    </section>
+
+    <section class="panel observation-panel">
+        <div class="panel-heading">
+            <div>
+                <p class="eyebrow">EXPERIMENT RECORD</p>
+                <h2>Observations and Calculations</h2>
+            </div>
+            <span class="step-number">02</span>
+        </div>
+
+        <p class="section-note">
+            Record the angle of incidence and corresponding
+            angle of deviation for each trial.
+        </p>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>S. No.</th>
+                        <th>Angle of Incidence (∠i)</th>
+                        <th>Angle of Deviation (∠δ)</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="observationBody">
+                    <tr class="empty-row">
+                        <td colspan="4">No observations recorded yet.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="observation-actions">
+            <button class="primary-btn" id="addReadingBtn" disabled>
+                Add Reading
+            </button>
+            <button class="secondary-btn" id="clearReadingsBtn">
+                Clear Observations
+            </button>
+        </div>
+
+        <div class="mean-results">
+            <div>
+                <span>Mean Angle of Incidence</span>
+                <strong id="meanIncidence">--°</strong>
+            </div>
+            <div>
+                <span>Mean Angle of Deviation</span>
+                <strong id="meanDeviation">--°</strong>
+            </div>
+        </div>
+        <div id="prismCalculation" class="calculation-steps"></div>
+                <!-- GRAPH SECTION -->
+        <div class="graph-panel">
+            <h2>Graph – Angle of Incidence vs Angle of Deviation</h2>
+
+            <p class="section-note">
+                Graph plotted using the readings recorded in the observation table.
+            </p>
+
+            <div class="graph-container">
+                <canvas id="prismGraph" width="800" height="400"></canvas>
+            </div>
+        </div>
+        <div class="result-section"><br>
+  <h2>RESULT</h2><br>
+  <p>
+    (i) The path of a ray of light incident on one face of a
+    glass prism was observed in the simulation.
+  </p><br>
+  <p>
+    (ii) The mean angle of deviation is
+    <strong id="finalDeviation">_____</strong>°
+    for the mean angle of incidence
+    <strong id="finalIncidence">_____</strong>°.
+  </p>
+</div>
+    </section>
+
+</main>
+
+<footer>
+    PhysiSim · Refraction Through a Glass Prism
+</footer>
+
+<script src="simulation.js"></script>
+</body>
+</html>

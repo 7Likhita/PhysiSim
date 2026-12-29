@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PhysiSim - Experiment 4 Simulation</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div id="experiment-4-simulation">
+
+    <header class="lab-header">
+        <div>
+            <h2>Virtual Optics Laboratory</h2>
+            <p>Experiment 04 · Focal Length</p>
+        </div>
+
+        <button id="reset-lab" class="reset-button">
+            Reset Laboratory
+        </button>
+    </header>
+
+    <nav class="experiment-tabs">
+        <button class="tab active" data-mode="mirror">
+            Concave Mirror
+        </button>
+
+        <button class="tab" data-mode="lens">
+            Convex Lens
+        </button>
+    </nav>
+
+    <main class="lab-layout">
+
+        <!-- APPARATUS PANEL -->
+
+        <aside class="apparatus-panel">
+
+            <h3>Apparatus</h3>
+            <p>Drag the apparatus onto the optical bench.</p>
+
+            <div class="apparatus-item"
+                 draggable="true"
+                 data-apparatus="object">
+                <span>🌳</span>
+                <strong>Distant Object</strong>
+            </div>
+
+            <div class="apparatus-item"
+                 draggable="true"
+                 data-apparatus="optical">
+                <span>🪞</span>
+                <strong>Optical Element</strong>
+            </div>
+
+            <div class="apparatus-item"
+                 draggable="true"
+                 data-apparatus="screen">
+                <span>▤</span>
+                <strong>Screen</strong>
+            </div>
+
+                <!-- Separate scale and stand removed.
+                 The optical bench has its own measuring scale,
+                 and the optical element has an integrated stand. -->
+
+            <div class="apparatus-help">
+                <strong>Instructions</strong>
+                <p>
+                    Drag the required apparatus into the
+                    laboratory area. Move it to arrange
+                    the experimental setup.
+                </p>
+            </div>
+
+        </aside>
+
+        <!-- LABORATORY WORKSPACE -->
+
+        <section class="workspace">
+
+            <div class="workspace-heading">
+                <h3>Optical Bench</h3>
+                <span id="mode-label">Concave Mirror Experiment</span>
+            </div>
+
+            <canvas id="optics-canvas"
+                    width="900"
+                    height="440">
+            </canvas>
+
+            <div class="position-controls">
+
+                <label>
+                    Screen position:
+                    <input
+                        type="range"
+                        id="screen-position"
+                        min="10"
+                        max="100"
+                        value="50">
+                    <output id="screen-position-value">50 cm</output>
+                </label>
+
+                <label>
+                    Object distance:
+                    <input
+                        type="range"
+                        id="object-distance"
+                        min="10"
+                        max="95"
+                        value="95">
+                    <output id="object-distance-value">Distant</output>
+                </label>
+
+            </div>
+
+            <div class="lab-status">
+                <span id="alignment-status">
+                    Arrange the apparatus to begin.
+                </span>
+
+                <span id="image-status">
+                    Image: Not formed
+                </span>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- MEASUREMENTS -->
+
+    <section class="measurement-panel">
+
+        <h3>Experimental Measurements</h3>
+
+        <div class="measurement-grid">
+
+            <div>
+                <span>Focal length</span>
+                <strong id="focal-length">-- cm</strong>
+            </div>
+
+            <div>
+                <span>Image distance</span>
+                <strong id="image-distance">-- cm</strong>
+            </div>
+
+            <div>
+                <span>Image status</span>
+                <strong id="sharpness">Not focused</strong>
+            </div>
+
+        </div>
+
+        <button id="record-reading" disabled>
+            Record Observation
+        </button>
+
+        <button id="clear-readings">
+            Clear Observations
+        </button>
+
+    </section>
+
+    <!-- OBSERVATION TABLE -->
+
+        <!-- OBSERVATION TABLE -->
+
+    <section class="observation-panel">
+
+        <h3>Observation Table</h3>
+
+        <div class="least-count-field">
+            <label for="least-count">
+                Least count of scale used (mm):
+            </label>
+
+            <input
+                type="number"
+                id="least-count"
+                min="0.01"
+                step="0.01"
+                placeholder="Enter least count in mm">
+        </div>
+
+        <table>
+        <thead>
+        <tr>
+            <th>Trial</th>
+            <th>Object Setting</th>
+            <th>Screen Position (cm)</th>
+            <th>Focal Length (cm)</th>
+            <th>Image Status</th>
+        </tr>
+        </thead>
+
+                <tbody id="observation-body">
+                    <tr>
+                        <td colspan="5">
+                            No observations recorded.
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="average-result">
+            Mean focal length:
+            <strong id="mean-focal-length">-- cm</strong>
+        </div>
+
+    </section>
+
+    <div id="lab-message" role="status"></div>
+
+</div>
+
+<script src="simulation.js"></script>
+
+</body>
+</html>

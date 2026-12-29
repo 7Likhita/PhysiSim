@@ -1,0 +1,39 @@
+*{box-sizing:border-box}
+body{margin:0;padding:18px;background:#0a0e1a;color:#e5edf7;font-family:Inter,Arial,sans-serif}
+h1{margin:0;font-size:19px;color:#00d4ff}
+h2{margin:0 0 12px;font-size:16px}
+header p,#result{color:#a5b2c5;font-size:13px}
+.panel{background:#0f1629;border:1px solid rgba(148,163,184,.2);border-radius:12px;padding:17px;margin-top:17px}
+#bench{display:block;width:100%;background:#101a2c;border:1px solid rgba(148,163,184,.2);border-radius:9px}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin:18px 0;color:#a5b2c5;font-size:13px}
+.controls b{color:#00d4ff;float:right}
+input[type=range]{width:100%;margin-top:10px;accent-color:#00d4ff}
+#message{min-height:20px;color:#55d6a0;font-size:13px}
+button{border:1px solid #00d4ff;border-radius:7px;padding:10px 17px;margin:0 8px 8px 0;background:#07364a;color:#eafaff;font-weight:600;cursor:pointer}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;text-align:center;font-size:12px}
+th,td{border:1px solid rgba(148,163,184,.2);padding:9px}
+th{background:#151f35}
+.graph-panel {
+    margin-top: 25px;
+    padding: 20px;
+    border-radius: 12px;
+    background: #172338;
+}
+
+.graph-container {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 15px;
+    padding: 10px;
+    background: #101a2c;
+    border-radius: 10px;
+}
+
+.graph-container canvas {
+    display: block;
+    width: 100%;
+    max-width: 800px;
+    height: auto;
+    margin: auto;
+}

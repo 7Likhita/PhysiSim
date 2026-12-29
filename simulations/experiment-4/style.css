@@ -1,0 +1,713 @@
+
+/* =========================================
+   PHYSISIM - EXPERIMENT 4
+   Isolated simulation styling
+========================================= */
+
+#experiment-4-simulation {
+    --lab-bg: #f5f1e8;
+    --panel-bg: #fffdf8;
+    --bench-bg: #eee9dd;
+    --sage: #a9b8a2;
+    --sage-dark: #687d66;
+    --amber: #d5a66f;
+    --text-dark: #343a36;
+    --text-muted: #74786f;
+    --border: #ded8ca;
+
+    color: var(--text-dark);
+    background: var(--lab-bg);
+    font-family: Inter, Arial, sans-serif;
+    padding: 18px;
+    border-radius: 14px;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+#experiment-4-simulation * {
+    box-sizing: border-box;
+}
+
+#experiment-4-simulation button,
+#experiment-4-simulation input {
+    font: inherit;
+}
+
+/* Header */
+
+#experiment-4-simulation .lab-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+#experiment-4-simulation .lab-header h2 {
+    margin: 0 0 5px;
+    font-size: 22px;
+    color: var(--text-dark);
+}
+
+#experiment-4-simulation .lab-header p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+#experiment-4-simulation button {
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 15px;
+    transition: background 0.2s ease;
+}
+
+#experiment-4-simulation .reset-button {
+    background: #e7e0d2;
+    color: var(--text-dark);
+}
+
+#experiment-4-simulation .reset-button:hover {
+    background: #d9cfbd;
+}
+
+/* Experiment tabs */
+
+#experiment-4-simulation .experiment-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+#experiment-4-simulation .tab {
+    background: #e8e3d8;
+    color: var(--text-dark);
+}
+
+#experiment-4-simulation .tab.active {
+    background: var(--sage-dark);
+    color: white;
+}
+
+/* Main layout */
+
+#experiment-4-simulation .lab-layout {
+    display: grid;
+    grid-template-columns: 225px minmax(0, 1fr);
+    gap: 16px;
+    align-items: stretch;
+}
+
+#experiment-4-simulation .apparatus-panel,
+#experiment-4-simulation .workspace,
+#experiment-4-simulation .measurement-panel,
+#experiment-4-simulation .observation-panel {
+    background: var(--panel-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    min-width: 0;
+}
+
+#experiment-4-simulation h3 {
+    margin-top: 0;
+    color: var(--text-dark);
+}
+
+#experiment-4-simulation .apparatus-panel > p {
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* Apparatus list */
+
+#experiment-4-simulation .apparatus-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px;
+    margin-top: 10px;
+    background: #f4f0e7;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    cursor: grab;
+    user-select: none;
+}
+
+#experiment-4-simulation .apparatus-item:hover {
+    background: #eae8dc;
+    border-color: var(--sage-dark);
+}
+
+#experiment-4-simulation .apparatus-item:active {
+    cursor: grabbing;
+}
+
+#experiment-4-simulation .apparatus-item span {
+    font-size: 23px;
+    min-width: 28px;
+    text-align: center;
+}
+
+#experiment-4-simulation .apparatus-item strong {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#experiment-4-simulation .apparatus-help {
+    margin-top: 20px;
+    padding: 12px;
+    background: #eef0e8;
+    border-radius: 9px;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+#experiment-4-simulation .apparatus-help p {
+    margin-bottom: 0;
+    color: var(--text-muted);
+}
+
+/* Workspace */
+
+#experiment-4-simulation .workspace-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+#experiment-4-simulation .workspace-heading h3 {
+    margin-bottom: 12px;
+}
+
+#experiment-4-simulation #mode-label {
+    font-size: 12px;
+    color: var(--sage-dark);
+    font-weight: 600;
+}
+
+#experiment-4-simulation #optics-canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: var(--bench-bg);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    touch-action: none;
+}
+
+/* Position controls */
+
+#experiment-4-simulation .position-controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 18px;
+}
+
+#experiment-4-simulation .position-controls label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+#experiment-4-simulation .position-controls input {
+    width: 100%;
+    accent-color: var(--sage-dark);
+}
+
+#experiment-4-simulation output {
+    color: var(--sage-dark);
+}
+
+/* Status */
+
+#experiment-4-simulation .lab-status {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* Measurements */
+
+#experiment-4-simulation .measurement-panel,
+#experiment-4-simulation .observation-panel {
+    margin-top: 16px;
+}
+
+#experiment-4-simulation .measurement-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 14px 0;
+}
+
+#experiment-4-simulation .measurement-grid > div {
+    background: #f1eee5;
+    border-radius: 9px;
+    padding: 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#experiment-4-simulation .measurement-grid span {
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+#experiment-4-simulation .measurement-grid strong {
+    font-size: 17px;
+}
+
+#experiment-4-simulation #record-reading {
+    background: var(--sage-dark);
+    color: white;
+}
+
+#experiment-4-simulation #record-reading:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+#experiment-4-simulation #clear-readings {
+    background: #e8e3d8;
+    color: var(--text-dark);
+}
+
+/* Observation table */
+
+#experiment-4-simulation .table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+#experiment-4-simulation table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    min-width: 420px;
+}
+
+#experiment-4-simulation th,
+#experiment-4-simulation td {
+    padding: 11px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+}
+
+#experiment-4-simulation th {
+    background: #eee9dd;
+    font-weight: 600;
+}
+
+#experiment-4-simulation .average-result {
+    margin-top: 15px;
+    padding: 13px;
+    background: #eef0e8;
+    border-radius: 8px;
+}
+
+/* Messages */
+
+#experiment-4-simulation #lab-message {
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--sage-dark);
+}
+
+/* Responsive layout */
+
+@media (max-width: 760px) {
+    #experiment-4-simulation .lab-layout {
+        grid-template-columns: 1fr;
+    }
+
+    #experiment-4-simulation .apparatus-panel {
+        order: 1;
+    }
+
+    #experiment-4-simulation .workspace {
+        order: 2;
+    }
+
+    #experiment-4-simulation .position-controls {
+        grid-template-columns: 1fr;
+    }
+
+    #experiment-4-simulation .measurement-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================
+   PHYSISIM - EXPERIMENT 4
+   Isolated simulation styling
+========================================= */
+
+#experiment-4-simulation {
+    --lab-bg: #f5f1e8;
+    --panel-bg: #fffdf8;
+    --bench-bg: #eee9dd;
+    --sage: #a9b8a2;
+    --sage-dark: #687d66;
+    --amber: #d5a66f;
+    --text-dark: #343a36;
+    --text-muted: #74786f;
+    --border: #ded8ca;
+
+    color: var(--text-dark);
+    background: var(--lab-bg);
+    font-family: Inter, Arial, sans-serif;
+    padding: 18px;
+    border-radius: 14px;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+#experiment-4-simulation * {
+    box-sizing: border-box;
+}
+
+#experiment-4-simulation button,
+#experiment-4-simulation input {
+    font: inherit;
+}
+
+/* Header */
+
+#experiment-4-simulation .lab-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+#experiment-4-simulation .lab-header h2 {
+    margin: 0 0 5px;
+    font-size: 22px;
+    color: var(--text-dark);
+}
+
+#experiment-4-simulation .lab-header p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+#experiment-4-simulation button {
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 15px;
+    transition: background 0.2s ease;
+}
+
+#experiment-4-simulation .reset-button {
+    background: #e7e0d2;
+    color: var(--text-dark);
+}
+
+#experiment-4-simulation .reset-button:hover {
+    background: #d9cfbd;
+}
+
+/* Experiment tabs */
+
+#experiment-4-simulation .experiment-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+#experiment-4-simulation .tab {
+    background: #e8e3d8;
+    color: var(--text-dark);
+}
+
+#experiment-4-simulation .tab.active {
+    background: var(--sage-dark);
+    color: white;
+}
+
+/* Main layout */
+
+#experiment-4-simulation .lab-layout {
+    display: grid;
+    grid-template-columns: 225px minmax(0, 1fr);
+    gap: 16px;
+    align-items: stretch;
+}
+
+#experiment-4-simulation .apparatus-panel,
+#experiment-4-simulation .workspace,
+#experiment-4-simulation .measurement-panel,
+#experiment-4-simulation .observation-panel {
+    background: var(--panel-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    min-width: 0;
+}
+
+#experiment-4-simulation h3 {
+    margin-top: 0;
+    color: var(--text-dark);
+}
+
+#experiment-4-simulation .apparatus-panel > p {
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* Apparatus list */
+
+#experiment-4-simulation .apparatus-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px;
+    margin-top: 10px;
+    background: #f4f0e7;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    cursor: grab;
+    user-select: none;
+}
+
+#experiment-4-simulation .apparatus-item:hover {
+    background: #eae8dc;
+    border-color: var(--sage-dark);
+}
+
+#experiment-4-simulation .apparatus-item:active {
+    cursor: grabbing;
+}
+
+#experiment-4-simulation .apparatus-item span {
+    font-size: 23px;
+    min-width: 28px;
+    text-align: center;
+}
+
+#experiment-4-simulation .apparatus-item strong {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#experiment-4-simulation .apparatus-help {
+    margin-top: 20px;
+    padding: 12px;
+    background: #eef0e8;
+    border-radius: 9px;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+#experiment-4-simulation .apparatus-help p {
+    margin-bottom: 0;
+    color: var(--text-muted);
+}
+
+/* Workspace */
+
+#experiment-4-simulation .workspace-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+#experiment-4-simulation .workspace-heading h3 {
+    margin-bottom: 12px;
+}
+
+#experiment-4-simulation #mode-label {
+    font-size: 12px;
+    color: var(--sage-dark);
+    font-weight: 600;
+}
+
+#experiment-4-simulation #optics-canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: var(--bench-bg);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    touch-action: none;
+}
+
+/* Position controls */
+
+#experiment-4-simulation .position-controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 18px;
+}
+
+#experiment-4-simulation .position-controls label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+#experiment-4-simulation .position-controls input {
+    width: 100%;
+    accent-color: var(--sage-dark);
+}
+
+#experiment-4-simulation output {
+    color: var(--sage-dark);
+}
+
+/* Status */
+
+#experiment-4-simulation .lab-status {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* Measurements */
+
+#experiment-4-simulation .measurement-panel,
+#experiment-4-simulation .observation-panel {
+    margin-top: 16px;
+}
+
+#experiment-4-simulation .measurement-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 14px 0;
+}
+
+#experiment-4-simulation .measurement-grid > div {
+    background: #f1eee5;
+    border-radius: 9px;
+    padding: 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#experiment-4-simulation .measurement-grid span {
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+#experiment-4-simulation .measurement-grid strong {
+    font-size: 17px;
+}
+
+#experiment-4-simulation #record-reading {
+    background: var(--sage-dark);
+    color: white;
+}
+
+#experiment-4-simulation #record-reading:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+#experiment-4-simulation #clear-readings {
+    background: #e8e3d8;
+    color: var(--text-dark);
+}
+
+/* Observation table */
+
+#experiment-4-simulation .table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+#experiment-4-simulation table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    min-width: 420px;
+}
+
+#experiment-4-simulation th,
+#experiment-4-simulation td {
+    padding: 11px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+}
+
+#experiment-4-simulation th {
+    background: #eee9dd;
+    font-weight: 600;
+}
+
+#experiment-4-simulation .average-result {
+    margin-top: 15px;
+    padding: 13px;
+    background: #eef0e8;
+    border-radius: 8px;
+}
+
+/* Messages */
+
+#experiment-4-simulation #lab-message {
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--sage-dark);
+}
+
+/* Responsive layout */
+
+@media (max-width: 760px) {
+    #experiment-4-simulation .lab-layout {
+        grid-template-columns: 1fr;
+    }
+
+    #experiment-4-simulation .apparatus-panel {
+        order: 1;
+    }
+
+    #experiment-4-simulation .workspace {
+        order: 2;
+    }
+
+    #experiment-4-simulation .position-controls {
+        grid-template-columns: 1fr;
+    }
+
+    #experiment-4-simulation .measurement-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* Keep measurement and observation panels visible
+   inside the Experiment 4 simulation. */
+
+#experiment-4-simulation .measurement-panel,
+#experiment-4-simulation .observation-panel {
+    display: block !important;
+}

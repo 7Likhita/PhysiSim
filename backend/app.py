@@ -77,7 +77,7 @@ def db_test():
             "database": f"physisim_db (MySQL {version})"
         })
 
-        except Exception as e:
+    except Exception as e:
         app.logger.error("Database connection failed: %s", e)
         return jsonify({
             "status": "error",
@@ -198,7 +198,7 @@ def save_experiment_result():
     conn = None
     cursor = None
 
-    try:
+    try: 
         attempt_id = int(data["attempt_id"])
         average = float(data["average_resistance"])
         theoretical = data.get("theoretical_resistance")

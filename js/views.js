@@ -1153,7 +1153,7 @@ function renderExperiment(id) {
 
             <iframe
               id="experiment-6-iframe"
-              src="/simulations/experiment-6/index.html"
+              src="/simulations/Experiment-6/index.html"
               title="Refraction Through a Glass Prism Simulation"
               width="100%"
               height="950"
@@ -1226,7 +1226,7 @@ function renderExperiment(id) {
 
             <iframe
               id="experiment-7-iframe"
-              src="/simulations/experiment-7/index.html"
+              src="/simulations/Experiment-7/index.html"
               title="Image Formation by a Convex Lens Simulation"
               width="100%"
               height="950"

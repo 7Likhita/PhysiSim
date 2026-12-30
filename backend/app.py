@@ -77,12 +77,12 @@ def db_test():
             "database": f"physisim_db (MySQL {version})"
         })
 
-    except Exception as e:
-    app.logger.error("Database connection failed: %s", e)
-    return jsonify({
-        "status": "error",
-        "message": "Database connection failed."
-    }), 500
+        except Exception as e:
+        app.logger.error("Database connection failed: %s", e)
+        return jsonify({
+            "status": "error",
+            "message": "Database connection failed."
+        }), 500
 
     finally:
         if cursor:
